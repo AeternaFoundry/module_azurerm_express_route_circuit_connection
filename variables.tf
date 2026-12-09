@@ -9,8 +9,13 @@ Required:
 Optional:
     - address_prefix_ipv6
     - authorization_key
-    - authorization_key_key_vault_id (alternative to authorization_key - read from Key Vault instead)
-    - authorization_key_key_vault_secret_name (alternative to authorization_key - read from Key Vault instead)
+    - authorization_key_key_vault_id (with authorization_key_key_vault_secret_name, reads authorization_key from Key Vault instead)
+    - authorization_key_key_vault_secret_name (with authorization_key_key_vault_id, reads authorization_key from Key Vault instead)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -22,6 +27,12 @@ EOT
     authorization_key                       = optional(string)
     authorization_key_key_vault_id          = optional(string)
     authorization_key_key_vault_secret_name = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

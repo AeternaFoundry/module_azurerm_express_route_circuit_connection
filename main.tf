@@ -12,5 +12,15 @@ resource "azurerm_express_route_circuit_connection" "express_route_circuit_conne
   peering_id          = each.value.peering_id
   address_prefix_ipv6 = each.value.address_prefix_ipv6
   authorization_key   = each.value.authorization_key != null ? each.value.authorization_key : try(data.azurerm_key_vault_secret.authorization_key[each.key].value, null)
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
